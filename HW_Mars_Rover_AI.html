@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>Homework · Mars Rover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy:       #1b2d45;
+  --navy-mid:   #2c4a6e;
+  --sky:        #3b82f6;
+  --sky-pale:   #eff6ff;
+  --sky-mid:    #bfdbfe;
+  --slate:      #4a5568;
+  --slate-lt:   #718096;
+  --white:      #ffffff;
+  --off-white:  #f8fafc;
+  --border:     #e2e8f0;
+  --green:      #059669;
+  --green-pale: #ecfdf5;
+  --amber:      #d97706;
+  --amber-pale: #fffbeb;
+  --rose:       #e11d48;
+  --rose-pale:  #fff1f3;
+  --bg:         #eef2f7;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans:  'DM Sans', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--navy);min-height:100vh;padding-bottom:40px}
+
+/* ── HEADER ── */
+.hw-header{background:var(--navy);padding:20px 20px 18px;position:sticky;top:0;z-index:50}
+.hw-header-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.hw-badge{background:var(--sky);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.hw-date{font-size:11px;color:rgba(255,255,255,0.5);font-weight:500}
+.hw-title{font-family:var(--font-serif);font-size:18px;color:#fff;line-height:1.25;font-style:italic}
+.hw-sub{font-size:11px;color:rgba(255,255,255,0.55);margin-top:3px}
+.hw-progress{height:3px;background:rgba(255,255,255,0.15);border-radius:2px;margin-top:12px;overflow:hidden}
+.hw-progress-bar{height:100%;background:var(--sky);width:0%;transition:width 0.4s ease;border-radius:2px}
+
+/* ── CARD ── */
+.card{background:var(--white);border-radius:16px;margin:14px 16px 0;padding:18px 18px 16px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(27,45,69,0.07)}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.card-label.news   {color:var(--sky)}
+.card-label.comp   {color:var(--navy-mid)}
+.card-label.gram   {color:#7c3aed}
+.card-label.opinion{color:var(--amber)}
+.card-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dot-news   {background:var(--sky)}
+.dot-comp   {background:var(--navy-mid)}
+.dot-gram   {background:#7c3aed}
+.dot-opinion{background:var(--amber)}
+
+/* ── NEWS ARTICLE ── */
+.news-kicker{font-size:10px;font-weight:600;color:var(--sky);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.news-headline{font-family:var(--font-serif);font-size:20px;color:var(--navy);line-height:1.25;margin-bottom:8px}
+.news-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.news-source{font-size:11px;font-weight:600;color:var(--slate-lt);background:var(--off-white);border:1px solid var(--border);padding:2px 8px;border-radius:20px}
+.news-date{font-size:11px;color:var(--slate-lt)}
+.news-image{width:100%;height:160px;background:linear-gradient(135deg,#0f1f3a 0%,#1b3a6b 50%,#0d1b3a 100%);border-radius:10px;margin-bottom:12px;display:flex;align-items:center;justify-content:center;font-size:48px;position:relative;overflow:hidden}
+.news-image::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 60%,rgba(59,130,246,0.3) 0%,transparent 60%)}
+.news-image-label{position:absolute;bottom:8px;left:10px;font-size:10px;color:rgba(255,255,255,0.6);font-style:italic}
+.news-body{font-size:14px;line-height:1.8;color:var(--slate)}
+.news-body p+p{margin-top:10px}
+.news-body em{color:var(--sky);font-style:normal;font-weight:600;border-bottom:1.5px dotted var(--sky-mid)}
+.news-tip{margin-top:12px;background:var(--sky-pale);border-left:3px solid var(--sky);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--navy-mid);line-height:1.6}
+
+/* ── COMPREHENSION ── */
+.q-list{display:flex;flex-direction:column;gap:14px}
+.q-block{}
+.q-text{font-size:13.5px;font-weight:500;color:var(--navy);line-height:1.5;margin-bottom:8px}
+.q-num{color:var(--sky);font-family:var(--font-serif);font-size:16px;margin-right:4px}
+.q-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:10px 13px;font-size:13.5px;font-family:var(--font-sans);color:var(--navy);background:var(--off-white);resize:none;outline:none;transition:border-color 0.18s;line-height:1.6}
+.q-input:focus{border-color:var(--sky);background:#fff}
+.q-input.filled{border-color:var(--sky-mid);background:var(--sky-pale)}
+
+/* ── GRAMMAR ── */
+.gram-box{background:var(--off-white);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+.gram-rule{font-size:12px;color:var(--slate);line-height:1.7}
+.gram-rule strong{color:var(--navy)}
+.gram-rule em{color:var(--amber);font-style:italic}
+.gram-tasks{display:flex;flex-direction:column;gap:10px}
+.gram-task{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:12px 13px}
+.gram-task-q{font-size:13px;color:var(--navy);margin-bottom:8px;line-height:1.5}
+.gram-task-q .gq-num{color:#7c3aed;font-family:var(--font-serif);font-size:15px;margin-right:3px}
+.gram-mc{display:flex;flex-direction:column;gap:6px}
+.mc-opt{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--off-white);cursor:pointer;font-size:13px;color:var(--slate);transition:all 0.18s;user-select:none}
+.mc-opt:hover{border-color:var(--sky);background:var(--sky-pale);color:var(--navy)}
+.mc-opt.selected{border-color:var(--sky);background:var(--sky-pale);color:var(--navy);font-weight:600}
+.mc-opt.correct{border-color:var(--green);background:var(--green-pale);color:var(--green)}
+.mc-opt.wrong{border-color:var(--rose);background:var(--rose-pale);color:var(--rose)}
+.mc-radio{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;transition:all 0.18s;display:flex;align-items:center;justify-content:center}
+.mc-opt.selected .mc-radio{border-color:var(--sky);background:var(--sky)}
+.mc-opt.correct .mc-radio{border-color:var(--green);background:var(--green)}
+.mc-opt.wrong .mc-radio{border-color:var(--rose);background:var(--rose)}
+.mc-radio::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff;display:none}
+.mc-opt.selected .mc-radio::after,.mc-opt.correct .mc-radio::after,.mc-opt.wrong .mc-radio::after{display:block}
+.gram-fb{font-size:12px;margin-top:7px;display:none;line-height:1.5;padding:6px 10px;border-radius:7px}
+.gram-fb.show{display:block}
+.gram-fb.ok{background:var(--green-pale);color:var(--green)}
+.gram-fb.wrong{background:var(--rose-pale);color:var(--rose)}
+.gram-open{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:9px 13px;font-size:13.5px;font-family:var(--font-sans);color:var(--navy);background:var(--off-white);resize:none;outline:none;transition:border-color 0.18s;line-height:1.6}
+.gram-open:focus{border-color:#7c3aed;background:#fff}
+.gram-open.filled{border-color:#c4b5fd;background:#f5f3ff}
+
+/* ── OPINION ── */
+.opinion-prompt{font-family:var(--font-serif);font-size:16px;color:var(--navy);line-height:1.45;margin-bottom:14px;font-style:italic}
+.opinion-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13.5px;font-family:var(--font-sans);color:var(--navy);background:var(--off-white);resize:none;outline:none;transition:border-color 0.18s;line-height:1.7;min-height:100px}
+.opinion-input:focus{border-color:var(--amber);background:#fff}
+.opinion-input.filled{border-color:#fde68a;background:var(--amber-pale)}
+.opinion-tip{font-size:11.5px;color:var(--slate-lt);font-style:italic;margin-top:6px}
+
+/* ── SUBMIT ── */
+.submit-card{background:var(--navy);border-radius:16px;margin:14px 16px 0;padding:20px 20px 18px}
+.submit-title{font-family:var(--font-serif);font-size:17px;color:#fff;margin-bottom:4px}
+.submit-sub{font-size:12px;color:rgba(255,255,255,0.55);margin-bottom:14px;line-height:1.5}
+.name-input{width:100%;border:1.5px solid rgba(255,255,255,0.2);border-radius:10px;padding:11px 14px;font-size:14px;font-family:var(--font-sans);color:#fff;background:rgba(255,255,255,0.08);outline:none;transition:border-color 0.18s;margin-bottom:12px}
+.name-input:focus{border-color:rgba(255,255,255,0.5);background:rgba(255,255,255,0.12)}
+.name-input::placeholder{color:rgba(255,255,255,0.35)}
+.submit-btn{width:100%;padding:14px;background:var(--sky);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;font-family:var(--font-sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background 0.2s,transform 0.15s}
+.submit-btn:hover{background:#2563eb;transform:translateY(-1px)}
+.submit-btn:active{transform:scale(0.98)}
+.submit-btn svg{width:20px;height:20px;flex-shrink:0}
+.submit-warning{display:none;margin-top:10px;font-size:12px;color:#fca5a5;text-align:center}
+.submit-warning.show{display:block}
+
+/* ── CHECK BTN ── */
+.check-row{margin-top:8px}
+.inline-check{padding:6px 16px;border-radius:7px;border:none;background:var(--navy);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-sans);transition:background 0.18s}
+.inline-check:hover{background:var(--navy-mid)}
+
+/* ── DIVIDER ── */
+.section-gap{height:4px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hw-header">
+  <div class="hw-header-top">
+    <span class="hw-badge">B1 · Homework</span>
+    <span class="hw-date">March 2026</span>
+  </div>
+  <p class="hw-title">AI Drives a Robot on Mars — Without Human Help</p>
+  <p class="hw-sub">Reading · Comprehension · Grammar · Opinion</p>
+  <div class="hw-progress"><div class="hw-progress-bar" id="progress-bar"></div></div>
+</header>
+
+<!-- NEWS ARTICLE -->
+<div class="card">
+  <p class="card-label news"><span class="card-dot dot-news"></span>This Week's News</p>
+  <p class="news-kicker">🚀 Space & Technology</p>
+  <h1 class="news-headline">NASA's Mars Rover Now Drives Itself — Using Artificial Intelligence</h1>
+  <div class="news-meta">
+    <span class="news-source">NASA / Science Daily</span>
+    <span class="news-date">February 2026</span>
+  </div>
+  <div class="news-image">
+    🤖🪐
+    <span class="news-image-label">Illustration: Perseverance rover on the Martian surface</span>
+  </div>
+  <div class="news-body">
+    <p>NASA's <em>Perseverance</em> rover has made history on Mars. For the first time, the robot <em>drove across</em> the surface of the red planet using routes that were planned entirely by <em>artificial intelligence</em> — without any instructions from human operators on Earth.</p>
+    <p>Until now, scientists at NASA's Jet Propulsion Laboratory had to <em>manually plan</em> every single movement of the rover. Because Mars is so far from Earth, signals take between 3 and 22 minutes to arrive. This means that if something goes wrong, humans cannot react quickly enough to help. The new AI system, called <em>AEGIS</em>, changes that.</p>
+    <p>The AI analyses the terrain around the rover, <em>identifies</em> the safest and most scientifically interesting path, and <em>makes decisions</em> autonomously. In recent tests, Perseverance <em>covered more ground</em> in a single day than it ever had before — and it did so completely on its own.</p>
+    <p>"This is a <em>game changer</em>," said one NASA scientist. "We are not just sending a robot to Mars anymore. We are sending a robot that can <em>think for itself</em>."</p>
+  </div>
+  <div class="news-tip">💡 <strong>Vocabulary note:</strong> <em>Autonomously</em> = independently, without human control. <em>Terrain</em> = the physical features of a landscape. <em>Game changer</em> = something that completely changes a situation.</div>
+</div>
+
+<!-- COMPREHENSION -->
+<div class="card">
+  <p class="card-label comp"><span class="card-dot dot-comp"></span>Part 1 — Comprehension</p>
+  <p style="font-size:13px;color:var(--slate-lt);margin-bottom:14px;font-style:italic">Read the article carefully and answer in full sentences.</p>
+  <div class="q-list" id="comp-list"></div>
+</div>
+
+<!-- GRAMMAR -->
+<div class="card">
+  <p class="card-label gram"><span class="card-dot dot-gram"></span>Part 2 — Grammar Focus</p>
+  <div class="gram-box">
+    <p class="gram-rule"><strong>Present Perfect vs Past Simple</strong><br/>
+    Use <em>Past Simple</em> for finished actions at a specific time: <em>"Perseverance drove across Mars in February."</em><br/>
+    Use <em>Present Perfect</em> for past actions connected to now: <em>"AI has changed the way we explore space."</em></p>
+  </div>
+  <div class="gram-tasks" id="gram-tasks"></div>
+</div>
+
+<!-- OPINION -->
+<div class="card">
+  <p class="card-label opinion"><span class="card-dot dot-opinion"></span>Part 3 — Your Opinion</p>
+  <p class="opinion-prompt">"AI is making human operators less necessary — in space, and maybe everywhere. Is that exciting or scary?"</p>
+  <textarea class="opinion-input" id="opinion" rows="5" placeholder="Write 3–5 sentences giving your opinion. Use at least one Present Perfect and one Past Simple verb. Try to use a phrasal verb too — for example: take over, break down, carry out, give up..."></textarea>
+  <p class="opinion-tip">💬 There is no right or wrong answer — but try to explain your reasoning clearly.</p>
+</div>
+
+<!-- SUBMIT -->
+<div class="submit-card">
+  <p class="submit-title">Ready? Send to your teacher 📲</p>
+  <p class="submit-sub">Type your name below and tap the button. Your answers will open in WhatsApp — just press send!</p>
+  <input class="name-input" type="text" id="student-name" placeholder="Your name..."/>
+  <button class="submit-btn" onclick="sendToWhatsApp()">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.122.554 4.112 1.523 5.837L.057 23.885a.5.5 0 0 0 .611.61l6.101-1.453A11.942 11.942 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.693-.506-5.232-1.389l-.374-.217-3.876.924.956-3.789-.235-.387A9.946 9.946 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    Send Homework on WhatsApp
+  </button>
+  <p class="submit-warning" id="submit-warning">⚠️ Please fill in all answers and your name before sending.</p>
+</div>
+
+<script>
+/* ── PROGRESS ── */
+function updateProgress() {
+  const allInputs = document.querySelectorAll("textarea, input[type=text]");
+  const filled = [...allInputs].filter(i => i.value.trim().length > 2).length;
+  const mcDone = document.querySelectorAll(".mc-opt.correct, .mc-opt.selected").length;
+  const total = allInputs.length + gramMCData.length;
+  const pct = Math.min(100, Math.round((filled + Math.min(mcDone, gramMCData.length)) / total * 100));
+  document.getElementById("progress-bar").style.width = pct + "%";
+}
+
+/* ── COMPREHENSION ── */
+const compQs = [
+  { q: "What did NASA's Perseverance rover do for the first time?", ph: "Write your answer here..." },
+  { q: "Why is it difficult for humans to control the rover from Earth?", ph: "Think about the signal delay..." },
+  { q: "What does the AI system AEGIS do?", ph: "Mention at least two things it does..." },
+  { q: "What was the result of the recent AI tests?", ph: "What happened to the rover's performance?" },
+  { q: "In your own words, what does 'game changer' mean in this context?", ph: "Explain it as if talking to a friend..." },
+];
+function buildComp() {
+  const list = document.getElementById("comp-list");
+  compQs.forEach((item, idx) => {
+    const block = document.createElement("div"); block.className = "q-block";
+    const label = document.createElement("p"); label.className = "q-text";
+    label.innerHTML = "<span class=\"q-num\">" + (idx+1) + ".</span> " + item.q;
+    const ta = document.createElement("textarea");
+    ta.className = "q-input"; ta.rows = 3; ta.placeholder = item.ph;
+    ta.id = "comp-" + idx;
+    ta.addEventListener("input", () => {
+      ta.classList.toggle("filled", ta.value.trim().length > 2);
+      updateProgress();
+    });
+    block.appendChild(label); block.appendChild(ta);
+    list.appendChild(block);
+  });
+}
+buildComp();
+
+/* ── GRAMMAR ── */
+const gramMCData = [
+  {
+    type: "mc",
+    q: "Choose the correct sentence:",
+    opts: [
+      { text: "AI has planned the route yesterday.", correct: false, fb: "Wrong. 'Yesterday' is a specific time signal — use Past Simple: 'AI planned the route yesterday.'" },
+      { text: "AI planned the route yesterday.", correct: true, fb: "Correct! 'Yesterday' = specific finished time → Past Simple." },
+      { text: "AI is planning the route yesterday.", correct: false, fb: "Wrong. Present Continuous + 'yesterday' don't work together." },
+    ]
+  },
+  {
+    type: "mc",
+    q: "Which sentence uses Present Perfect correctly?",
+    opts: [
+      { text: "NASA invented AI in 2010.", correct: false, fb: "This is Past Simple — correct for a specific year, but the question asks for Present Perfect." },
+      { text: "AI has already changed the way we explore space.", correct: true, fb: "Correct! No specific time, result matters now → Present Perfect." },
+      { text: "The rover has driven on Mars last month.", correct: false, fb: "Wrong. 'Last month' is a specific time — use Past Simple: 'The rover drove on Mars last month.'" },
+    ]
+  },
+  {
+    type: "mc",
+    q: "Complete the sentence: 'Scientists ___ the AI system for two years before it was ready.'",
+    opts: [
+      { text: "have developed", correct: false, fb: "Not quite — 'before it was ready' means the action is finished and in the past. Use Past Simple." },
+      { text: "developed", correct: true, fb: "Correct! The development happened in the past and is finished → Past Simple." },
+      { text: "are developing", correct: false, fb: "Wrong. Present Continuous describes something happening now — not two years in the past." },
+    ]
+  },
+];
+const gramOpenData = [
+  {
+    type: "open",
+    q: "Write ONE sentence about the rover using the Present Perfect. Use the verb 'make' or 'break'.",
+    ph: "e.g. The Perseverance rover has made history by driving without human help.",
+    id: "gram-open-1"
+  },
+  {
+    type: "open",
+    q: "Rewrite this sentence in Past Simple: 'AI has planned a new route for the rover today.'",
+    ph: "Change it so it happened at a specific time in the past...",
+    id: "gram-open-2"
+  }
+];
+function buildGram() {
+  const container = document.getElementById("gram-tasks");
+  let mcCount = 0;
+  gramMCData.forEach((item, idx) => {
+    mcCount++;
+    const div = document.createElement("div"); div.className = "gram-task";
+    const q = document.createElement("p"); q.className = "gram-task-q";
+    q.innerHTML = "<span class=\"gq-num\">" + mcCount + ".</span> " + item.q;
+    const mc = document.createElement("div"); mc.className = "gram-mc";
+    const fb = document.createElement("div"); fb.className = "gram-fb"; fb.id = "gfb-" + idx;
+    item.opts.forEach((opt, li) => {
+      const row = document.createElement("div"); row.className = "mc-opt";
+      row.innerHTML = "<span class=\"mc-radio\"></span><span>" + opt.text + "</span>";
+      row.onclick = () => {
+        if (mc.dataset.done) return;
+        mc.dataset.done = "1";
+        mc.querySelectorAll(".mc-opt").forEach((r, ri) => {
+          r.classList.add(item.opts[ri].correct ? "correct" : (ri === li ? "wrong" : ""));
+        });
+        fb.className = "gram-fb show " + (opt.correct ? "ok" : "wrong");
+        fb.textContent = opt.fb;
+        updateProgress();
+      };
+      mc.appendChild(row);
+    });
+    div.appendChild(q); div.appendChild(mc); div.appendChild(fb);
+    container.appendChild(div);
+  });
+  gramOpenData.forEach((item, idx) => {
+    mcCount++;
+    const div = document.createElement("div"); div.className = "gram-task";
+    const q = document.createElement("p"); q.className = "gram-task-q";
+    q.innerHTML = "<span class=\"gq-num\">" + mcCount + ".</span> " + item.q;
+    const ta = document.createElement("textarea");
+    ta.className = "gram-open"; ta.rows = 2; ta.placeholder = item.ph; ta.id = item.id;
+    ta.addEventListener("input", () => {
+      ta.classList.toggle("filled", ta.value.trim().length > 5);
+      updateProgress();
+    });
+    div.appendChild(q); div.appendChild(ta);
+    container.appendChild(div);
+  });
+}
+buildGram();
+
+/* ── OPINION LISTENER ── */
+document.getElementById("opinion").addEventListener("input", function() {
+  this.classList.toggle("filled", this.value.trim().length > 10);
+  updateProgress();
+});
+
+/* ── WHATSAPP SEND ── */
+function sendToWhatsApp() {
+  const name = document.getElementById("student-name").value.trim();
+  const warning = document.getElementById("submit-warning");
+
+  // Collect comp answers
+  const compAnswers = compQs.map((q, i) => {
+    const val = document.getElementById("comp-" + i).value.trim();
+    return val || "(no answer)";
+  });
+
+  // Collect MC answers
+  const mcAnswers = gramMCData.map((item, idx) => {
+    const selected = document.querySelector("#gram-tasks .gram-task:nth-child(" + (idx+1) + ") .mc-opt.correct, #gram-tasks .gram-task:nth-child(" + (idx+1) + ") .mc-opt.wrong, #gram-tasks .gram-task:nth-child(" + (idx+1) + ") .mc-opt.selected");
+    if (!selected) return "(not answered)";
+    const isCorrect = selected.classList.contains("correct");
+    const text = selected.querySelector("span:last-child").textContent;
+    return text + (isCorrect ? " ✓" : " ✗");
+  });
+
+  const gramOpen1 = document.getElementById("gram-open-1").value.trim() || "(no answer)";
+  const gramOpen2 = document.getElementById("gram-open-2").value.trim() || "(no answer)";
+  const opinion = document.getElementById("opinion").value.trim() || "(no answer)";
+
+  // Check if enough is filled
+  const filled = compAnswers.filter(a => a !== "(no answer)").length;
+  if (!name || filled < 3 || opinion === "(no answer)") {
+    warning.classList.add("show");
+    setTimeout(() => warning.classList.remove("show"), 3000);
+    return;
+  }
+
+  warning.classList.remove("show");
+
+  const msg =
+`📚 *HOMEWORK — AI Drives on Mars*
+👤 Student: ${name}
+📅 March 2026
+${"─".repeat(30)}
+
+*PART 1 — Comprehension*
+
+1️⃣ ${compQs[0].q}
+${compAnswers[0]}
+
+2️⃣ ${compQs[1].q}
+${compAnswers[1]}
+
+3️⃣ ${compQs[2].q}
+${compAnswers[2]}
+
+4️⃣ ${compQs[3].q}
+${compAnswers[3]}
+
+5️⃣ ${compQs[4].q}
+${compAnswers[4]}
+
+${"─".repeat(30)}
+*PART 2 — Grammar*
+
+MC 1: ${mcAnswers[0]}
+MC 2: ${mcAnswers[1]}
+MC 3: ${mcAnswers[2]}
+
+Open 1: ${gramOpen1}
+Open 2: ${gramOpen2}
+
+${"─".repeat(30)}
+*PART 3 — Opinion*
+${opinion}
+
+${"─".repeat(30)}
+✅ Sent from the homework app`;
+
+  const encoded = encodeURIComponent(msg);
+  window.open("https://wa.me/5588999997467?text=" + encoded, "_blank");
+}
+</script>
+</body>
+</html>
